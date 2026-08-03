@@ -4,6 +4,12 @@ macOS support is newer than the Windows release. The workbench and its
 isolated helper runtimes are the same on both platforms; please report macOS
 issues on GitHub with a diagnostic report.
 
+> **Full-vision test status:** The OpenCV workflow, calibration, scan analysis
+> and FreeCAD sketch creation have been tested on Apple silicon. The optional
+> SAM / Light HQ-SAM `--full-vision` installation has not yet received the same
+> end-to-end macOS testing. Treat that mode as experimental for now and report
+> the Mac model, macOS version and diagnostic report if it fails.
+
 ## Requirements
 
 - Apple silicon: macOS 13 or newer; Intel: macOS 14 or newer
@@ -24,7 +30,7 @@ helper dependencies are installed for the current user only.
    a normal folder.
 2. Quit FreeCAD completely.
 3. Open Terminal in the extracted folder.
-4. Run the full portable CPU installation:
+4. Run the full portable CPU installation (currently experimental on macOS):
 
    ```bash
    python3 scripts/install_user_addon.py --copy --force --full-vision

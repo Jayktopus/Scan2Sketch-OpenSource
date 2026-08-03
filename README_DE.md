@@ -27,9 +27,12 @@ eines Bauteils werden nicht aus einem einzelnen Scan erfunden.
 
 ## Installation
 
-Unterstützt wird derzeit **Windows mit FreeCAD 1.1.1**. Die offene
-Quellinstallation ist in [INSTALL_DE.md](INSTALL_DE.md) beschrieben. Sie bleibt
-im FreeCAD-Benutzerordner und verändert weder FreeCAD-Systemdateien noch die
+Primär unterstützt wird **Windows mit FreeCAD 1.1.1**. macOS-Unterstützung ist
+als Beta verfügbar: Der OpenCV-Ablauf wurde auf Apple Silicon getestet, der
+optionale SAM-/Light-HQ-SAM-Vollmodus gilt dort noch als experimentell. Die
+Anleitungen stehen in [INSTALL_DE.md](INSTALL_DE.md) für Windows und
+[INSTALL_MACOS.md](INSTALL_MACOS.md) für macOS. Die Installation bleibt im
+FreeCAD-Benutzerordner und verändert weder FreeCAD-Systemdateien noch die
 globale Python-Installation.
 
 Deinstallation: [UNINSTALL_DE.md](UNINSTALL_DE.md).

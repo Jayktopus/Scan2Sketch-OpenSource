@@ -29,7 +29,9 @@ part height from a single scan.
 ## Installation
 
 The primary supported environment is **Windows with FreeCAD 1.1.1**; macOS
-support is in beta. Install from source using [INSTALL.md](INSTALL.md)
+support is in beta. The OpenCV workflow has been tested on Apple silicon, while
+the optional SAM / Light HQ-SAM full-vision mode remains experimental on
+macOS. Install from source using [INSTALL.md](INSTALL.md)
 (Windows) or [INSTALL_MACOS.md](INSTALL_MACOS.md). The installation stays inside the
 current user's FreeCAD data directory and uses isolated Python environments;
 it does not modify FreeCAD program files or install global Python packages.
