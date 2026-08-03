@@ -1,11 +1,11 @@
 """Guided scanner-grid calibration dialog."""
 from __future__ import annotations
 import json
-import os
 from pathlib import Path
 import subprocess
 
 from ..i18n import tr
+from ..platform_paths import cache_root, user_data_root
 from .background_analysis import run_with_progress
 from .icons import set_button_icon
 from .calibration_runtime import calibration_command
@@ -24,7 +24,7 @@ def _profile_path():
         import FreeCAD as App
         base = Path(App.getUserAppDataDir())
     except ImportError:
-        base = Path(os.environ.get("APPDATA", Path.home())) / "FreeCAD"
+        base = user_data_root() / "FreeCAD"
     target = base / "Scan2Sketch"
     target.mkdir(parents=True, exist_ok=True)
     return target / "scanner_calibration.json"
@@ -89,7 +89,7 @@ if QtWidgets is not None:
 
             def operation():
                 preview_path = (
-                    Path(os.environ.get("LOCALAPPDATA", self.project_root / "build"))
+                    cache_root(self.project_root / "build")
                     / "Scan2Sketch"
                     / "grid_preview.png"
                 )

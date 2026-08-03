@@ -4,7 +4,6 @@ from __future__ import annotations
 from datetime import datetime, timezone
 import json
 import math
-import os
 from pathlib import Path
 import subprocess
 from types import SimpleNamespace
@@ -13,6 +12,7 @@ from ..core.image_metadata import read_image_scale, read_image_size
 from ..core.models import ScanGeometry
 from ..core.calibration_profile import save_calibration_profile
 from ..i18n import tr
+from ..platform_paths import cache_root
 from .background_analysis import run_with_progress
 from .canvas import CorrectionCanvas
 from .grid_calibration_dialog import _profile_path
@@ -141,7 +141,7 @@ if QtWidgets is not None:
             original_size = read_image_size(source)
             if not original_size:
                 raise ValueError(tr("paper.image_failed"))
-            preview = Path(os.environ.get("LOCALAPPDATA", self.project_root / "build")) / "Scan2Sketch" / f"paper_{dpi}_preview.jpg"
+            preview = cache_root(self.project_root / "build") / "Scan2Sketch" / f"paper_{dpi}_preview.jpg"
             preview.parent.mkdir(parents=True, exist_ok=True)
             def operation():
                 subprocess.run(calibration_command(self.project_root, "preview", ["--image", str(source), "--output", str(preview), "--maximum", "4096"]), check=True, capture_output=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))

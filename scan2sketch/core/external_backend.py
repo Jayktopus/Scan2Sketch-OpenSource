@@ -16,6 +16,7 @@ import warnings
 from .backends import AnalysisResult
 from .image_metadata import read_image_size
 from .models import scan_geometry_from_dict
+from ..platform_paths import cache_root, venv_python
 
 
 def _hidden_process_options():
@@ -29,7 +30,7 @@ class ExternalOpenCVBackend:
 
     def __init__(self, project_root):
         self.project_root = Path(project_root)
-        sam_python = self.project_root / ".venv-sam" / "Scripts" / "python.exe"
+        sam_python = venv_python(self.project_root / ".venv-sam")
         sam_script = self.project_root / "scripts" / "analyze_hybrid_external.py"
         sam_model = self.project_root / "build" / "models" / "sam_vit_b_01ec64.pth"
         hq_model = self.project_root / "build" / "models" / "sam_hq_vit_tiny.pth"
@@ -42,7 +43,7 @@ class ExternalOpenCVBackend:
         self.python = (
             sam_python
             if self.hybrid_enabled
-            else self.project_root / ".venv-opencv" / "Scripts" / "python.exe"
+            else venv_python(self.project_root / ".venv-opencv")
         )
         self.script = (
             sam_script
@@ -61,9 +62,7 @@ class ExternalOpenCVBackend:
 
     @staticmethod
     def _diagnostic_path():
-        root = Path(
-            os.environ.get("LOCALAPPDATA", tempfile.gettempdir())
-        ) / "Scan2Sketch"
+        root = cache_root() / "Scan2Sketch"
         root.mkdir(parents=True, exist_ok=True)
         return root / "last_analysis_diagnostic.json"
 
@@ -86,9 +85,7 @@ class ExternalOpenCVBackend:
             f"{source.stat().st_size}"
         )
         digest = hashlib.sha256(identity.encode("utf-8")).hexdigest()[:16]
-        root = Path(
-            os.environ.get("LOCALAPPDATA", tempfile.gettempdir())
-        ) / "Scan2Sketch" / "previews"
+        root = cache_root() / "Scan2Sketch" / "previews"
         root.mkdir(parents=True, exist_ok=True)
         return root / f"{digest}.jpg"
 
@@ -224,10 +221,7 @@ class ExternalOpenCVBackend:
                 "Der 180°-Doppelscan benötigt die vollständige Hybrid-Laufzeit."
             )
         script = self.project_root / "scripts" / "analyze_double_scan_external.py"
-        cache = (
-            Path(os.environ.get("LOCALAPPDATA", tempfile.gettempdir()))
-            / "Scan2Sketch"
-        )
+        cache = cache_root() / "Scan2Sketch"
         cache.mkdir(parents=True, exist_ok=True)
         overlay = cache / "double_scan_overlay.png"
         with tempfile.TemporaryDirectory(prefix="scan2sketch-double-") as directory:

@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 
 from ..i18n import tr
+from ..platform_paths import venv_python
 
 
 _SCRIPT_BY_MODE = {
@@ -42,7 +43,7 @@ def calibration_command(project_root, mode, arguments=()):
             return [str(executable), mode, *map(str, arguments)]
     script = root / "scripts" / _SCRIPT_BY_MODE[mode]
     for environment in (".venv-sam", ".venv-opencv"):
-        python = root / environment / "Scripts" / "python.exe"
+        python = venv_python(root / environment)
         if python.is_file() and script.is_file():
             return [str(python), str(script), *map(str, arguments)]
     raise RuntimeError(tr("grid.runtime_missing"))

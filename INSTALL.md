@@ -1,5 +1,7 @@
 # Install Scan2Sketch on Windows
 
+macOS: [INSTALL_MACOS.md](INSTALL_MACOS.md)
+
 ## Requirements
 
 - Windows 10 or 11

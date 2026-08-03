@@ -28,8 +28,9 @@ part height from a single scan.
 
 ## Installation
 
-The supported environment is currently **Windows with FreeCAD 1.1.1**. Install
-from source using [INSTALL.md](INSTALL.md). The installation stays inside the
+The primary supported environment is **Windows with FreeCAD 1.1.1**; macOS
+support is in beta. Install from source using [INSTALL.md](INSTALL.md)
+(Windows) or [INSTALL_MACOS.md](INSTALL_MACOS.md). The installation stays inside the
 current user's FreeCAD data directory and uses isolated Python environments;
 it does not modify FreeCAD program files or install global Python packages.
 
@@ -48,6 +49,12 @@ caliper.
 
 ```powershell
 & '.\.venv-opencv\Scripts\python.exe' -m unittest discover -s tests -p 'test_*.py'
+```
+
+On macOS and Linux:
+
+```bash
+./.venv-opencv/bin/python -m unittest discover -s tests -p 'test_*.py'
 ```
 
 Development setup is documented in

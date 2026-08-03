@@ -14,6 +14,8 @@ import sys
 import tempfile
 import zipfile
 
+from .platform_paths import cache_root
+
 
 _LOGGER = logging.getLogger("scan2sketch")
 _CONFIGURED = False
@@ -24,7 +26,7 @@ def diagnostics_root():
     override = os.environ.get("SCAN2SKETCH_DIAGNOSTICS_DIR")
     candidates = [
         Path(override) if override else None,
-        Path(os.environ.get("LOCALAPPDATA", tempfile.gettempdir())) / "Scan2Sketch",
+        cache_root() / "Scan2Sketch",
         Path(tempfile.gettempdir()) / "Scan2Sketch",
     ]
     for root in candidates:

@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from scan2sketch.platform_paths import venv_python
 from scan2sketch.ui.calibration_runtime import calibration_command
 
 
@@ -11,7 +12,7 @@ class CalibrationRuntimeTests(unittest.TestCase):
     def test_development_runtime_uses_isolated_python_and_script(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            python = root / ".venv-opencv" / "Scripts" / "python.exe"
+            python = venv_python(root / ".venv-opencv")
             script = root / "scripts" / "analyze_ruler_calibration.py"
             python.parent.mkdir(parents=True); script.parent.mkdir(parents=True)
             python.touch(); script.touch()

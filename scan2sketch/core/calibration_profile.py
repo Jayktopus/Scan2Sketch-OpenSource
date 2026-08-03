@@ -9,6 +9,7 @@ from pathlib import Path
 import tempfile
 
 from .distortion_calibration import DistortionMap
+from ..platform_paths import user_data_root
 from .models import (
     ArcSegmentMM,
     BSplineSegmentMM,
@@ -26,7 +27,7 @@ def default_profile_path():
         import FreeCAD as App
         base = Path(App.getUserAppDataDir())
     except ImportError:
-        base = Path(os.environ.get("APPDATA", Path.home())) / "FreeCAD"
+        base = user_data_root() / "FreeCAD"
     return base / "Scan2Sketch" / "scanner_calibration.json"
 
 

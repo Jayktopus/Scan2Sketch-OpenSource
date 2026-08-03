@@ -1,12 +1,12 @@
 """Automatic metric-ruler scanner calibration dialog."""
 from __future__ import annotations
 import json
-import os
 from pathlib import Path
 import subprocess
 
 from ..core.image_metadata import read_image_scale
 from ..i18n import tr
+from ..platform_paths import cache_root
 from .background_analysis import run_with_progress
 from .icons import set_button_icon
 from .grid_calibration_dialog import _profile_path
@@ -69,7 +69,7 @@ if QtWidgets is not None:
             if not image_path.is_file():
                 self.summary.setText(tr("start.file_missing")); return
             def operation():
-                preview = Path(os.environ.get("LOCALAPPDATA", self.project_root / "build")) / "Scan2Sketch" / "ruler_preview.png"
+                preview = cache_root(self.project_root / "build") / "Scan2Sketch" / "ruler_preview.png"
                 preview.parent.mkdir(parents=True, exist_ok=True)
                 completed = subprocess.run(calibration_command(self.project_root, "ruler", [
                     str(image_path), str(self.dpi.value()), "--preview", str(preview),

@@ -3,3 +3,7 @@ opencv-python-headless==5.0.0.93
 numpy==2.4.6
 scipy==1.16.3
 Pillow>=10,<13
+# Inside FreeCAD the robust XY offset (scan2sketch/core/offset.py) uses the
+# Shapely that FreeCAD 1.1 ships; declared here so the FreeCAD-independent
+# test environment matches. Pinned to the version bundled with FreeCAD 1.1.1.
+shapely==2.1.2
