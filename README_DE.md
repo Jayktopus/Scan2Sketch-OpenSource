@@ -9,7 +9,7 @@
 [![Lizenz: GPL-3.0-or-later](https://img.shields.io/badge/Lizenz-GPL--3.0--or--later-4C1?style=flat-square)](LICENSE)
 [![Öffentliche Beta](https://img.shields.io/badge/Status-öffentliche%20Beta-D97706?style=flat-square)](https://github.com/Jayktopus/Scan2Sketch-OpenSource/releases)
 
-[Installation](#installation) · [Funktionsweise](#so-funktioniert-es) · [Roadmap](ROADMAP.md) · [Mitwirken](CONTRIBUTING.md) · [English](README.md)
+[Installation](#installation) · [Funktionsweise](#so-funktioniert-es) · [Technologie](TECHNOLOGY_DE.md) · [Roadmap](ROADMAP.md) · [Mitwirken](CONTRIBUTING.md) · [English](README.md)
 
 ![Scan2Sketch-Demonstration: Scan auswählen, Kontur prüfen, Skizze und Pad erzeugen](media/demo/scan2sketch-demo.gif)
 
@@ -33,6 +33,9 @@ Erzeugung eines echten `Sketcher::SketchObject` wird das Ergebnis geprüft.
 
 Das Korrekturfenster bietet einen geführten Ablauf für neue Nutzer und präzise
 Einzelwerkzeuge für fortgeschrittene Konturbearbeitung.
+
+Eine verständliche Kurzfassung und die vollständige technische Beschreibung
+stehen unter [Technologie erklärt](TECHNOLOGY_DE.md).
 
 ## Funktionsumfang
 

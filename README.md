@@ -9,7 +9,7 @@
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-4C1?style=flat-square)](LICENSE)
 [![Public beta](https://img.shields.io/badge/status-public%20beta-D97706?style=flat-square)](https://github.com/Jayktopus/Scan2Sketch-OpenSource/releases)
 
-[Install](#installation) · [How it works](#how-it-works) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md) · [Deutsch](README_DE.md)
+[Install](#installation) · [How it works](#how-it-works) · [Technology](TECHNOLOGY.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md) · [Deutsch](README_DE.md)
 
 ![Scan2Sketch demonstration: scan selection, contour review, sketch creation and pad](media/demo/scan2sketch-demo.gif)
 
@@ -33,6 +33,9 @@ creating a real `Sketcher::SketchObject`.
 
 The correction workspace supports both a guided workflow for new users and
 fine-grained tools for advanced contour editing.
+
+For a plain-language overview and a detailed description of the hybrid
+pipeline, see [Technology explained](TECHNOLOGY.md).
 
 ## Capabilities
 
