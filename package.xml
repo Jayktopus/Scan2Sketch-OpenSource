@@ -2,8 +2,8 @@
 <package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
   <name>Scan2Sketch</name>
   <description>Calibrated flatbed scans to validated FreeCAD sketches.</description>
-  <version>0.3.0-beta.7</version>
-  <date>2026-08-03</date>
+  <version>0.3.0-beta.8</version>
+  <date>2026-08-04</date>
   <maintainer>Jayktopus</maintainer>
   <license file="LICENSE">GPL-3.0-or-later</license>
   <url type="repository" branch="main">https://github.com/Jayktopus/Scan2Sketch-OpenSource</url>

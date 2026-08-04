@@ -1,58 +1,110 @@
+<div align="center">
+
 # Scan2Sketch
 
-Scan2Sketch ist ein quelloffenes FreeCAD-Add-on, das kalibrierte
-Flachbettscans flacher Bauteile in bearbeitbare und geprüfte
-Sketcher-Geometrie umwandelt. Optional entsteht daraus ein Part-Design-Pad mit
-einer ausdrücklich eingegebenen Höhe.
+**Aus kalibrierten Flachbettscans werden saubere, bearbeitbare FreeCAD-Skizzen.**
 
-> **Beta-Software:** Kritische Maße und das endgültige FreeCAD-Modell müssen
-> vor der Fertigung kontrolliert werden.
+[![FreeCAD 1.1](https://img.shields.io/badge/FreeCAD-1.1-0175C2?style=flat-square)](https://www.freecad.org/)
+[![Tests](https://img.shields.io/github/actions/workflow/status/Jayktopus/Scan2Sketch-OpenSource/core-tests.yml?branch=main&style=flat-square&label=Tests)](https://github.com/Jayktopus/Scan2Sketch-OpenSource/actions/workflows/core-tests.yml)
+[![Lizenz: GPL-3.0-or-later](https://img.shields.io/badge/Lizenz-GPL--3.0--or--later-4C1?style=flat-square)](LICENSE)
+[![Öffentliche Beta](https://img.shields.io/badge/Status-öffentliche%20Beta-D97706?style=flat-square)](https://github.com/Jayktopus/Scan2Sketch-OpenSource/releases)
 
-## Wichtigste Funktionen
+[Installation](#installation) · [Funktionsweise](#so-funktioniert-es) · [Roadmap](ROADMAP.md) · [Mitwirken](CONTRIBUTING.md) · [English](README.md)
 
-- PNG-, JPEG- und TIFF-Import mit DPI-Metadaten und Scannerkalibrierung
-- hybride OpenCV-/SAM-/Light-HQ-SAM-Erkennung mit OpenCV-Rückfallmodus
-- lokale Materialkantenverfeinerung in Originalauflösung
-- auswählbare Bauteile, Löcher und farbcodierte Smart-Segmente
-- geführte Korrektur sowie ein erweiterter Werkzeugbereich
-- Geraden, Kreise, Bögen und stetigkeitsbewusste B-Splines
-- Nachzeichnen der Materialkante, Maskenwerkzeuge, Undo/Redo und Maßband
-- Topologieprüfung vor der echten `Sketcher::SketchObject`-Erzeugung
-- optionales XY-Spiel und `PartDesign::Pad`
-- deutsche und englische Oberfläche
-- ausschließlich lokale Verarbeitung durch Scan2Sketch
+![Scan2Sketch-Demonstration: Scan auswählen, Kontur prüfen, Skizze und Pad erzeugen](media/demo/scan2sketch-demo.gif)
 
-Scan2Sketch rekonstruiert eine 2D-Silhouette. Verdeckte Geometrie oder die Höhe
-eines Bauteils werden nicht aus einem einzelnen Scan erfunden.
+</div>
+
+Scan2Sketch ist ein quelloffenes FreeCAD-Add-on zur Rekonstruktion der
+messbaren 2D-Silhouette eines flachen realen Bauteils. Es verbindet
+Scannerkalibrierung, Bildverarbeitung und CAD-gerechte Konturanpassung. Vor der
+Erzeugung eines echten `Sketcher::SketchObject` wird das Ergebnis geprüft.
+
+> Scan2Sketch ist Beta-Software. Sicherheits- und fertigungsrelevante Maße
+> müssen immer am realen Bauteil kontrolliert werden.
+
+## So funktioniert es
+
+1. **Scannen:** Bauteil flach auf das Scannerglas legen und verlustfrei als PNG speichern.
+2. **Kalibrieren:** Den Scanner einmal für jede verwendete Auflösung vermessen.
+3. **Analysieren:** Gewünschtes Bauteil und Innenkonturen auswählen.
+4. **Prüfen:** Farbcodierte Konturen, Messwerte und Geometrievorschläge kontrollieren.
+5. **Erzeugen:** Eine geprüfte FreeCAD-Skizze und optional ein gleichmäßiges Pad erstellen.
+
+Das Korrekturfenster bietet einen geführten Ablauf für neue Nutzer und präzise
+Einzelwerkzeuge für fortgeschrittene Konturbearbeitung.
+
+## Funktionsumfang
+
+| Bereich | Funktionen |
+| --- | --- |
+| Eingabe und Maßstab | PNG, JPEG und TIFF; DPI-Metadaten; Zollstock- und Rasterkalibrierung; Messungen in Millimetern |
+| Erkennung | Hybrider OpenCV-, SAM- und Light-HQ-SAM-Ablauf mit deterministischem OpenCV-Rückfallmodus |
+| Kantenqualität | Materialkantenverfeinerung in Originalauflösung, mehrere Konturkandidaten und Unsicherheitsangaben |
+| Geometrie | Geraden, Kreise, Bögen und stetigkeitsbewusste B-Splines; Löcher und farbcodierte Smart-Segmente |
+| Korrektur | Geführte Prüfung, Nachzeichnen der Materialkante, Masken, Maßband sowie Rückgängig/Wiederholen |
+| FreeCAD-Ausgabe | Topologieprüfung, echte Sketcher-Geometrie, optionales XY-Spiel und `PartDesign::Pad` |
+| Datenschutz | Lokale Verarbeitung; Scan2Sketch lädt keine Scans hoch |
+
+Scan2Sketch rekonstruiert eine **2D-Silhouette**. Verdeckte Geometrie,
+Funktionsmaße oder die Höhe eines Bauteils werden nicht aus einem einzelnen
+Bild abgeleitet. Die aktuellen Grenzen stehen unter
+[Bekannte Einschränkungen](KNOWN_LIMITATIONS.md).
 
 ## Installation
 
-Primär unterstützt wird **Windows mit FreeCAD 1.1.1**. macOS-Unterstützung ist
-als Beta verfügbar: Der OpenCV-Ablauf wurde auf Apple Silicon getestet, der
-optionale SAM-/Light-HQ-SAM-Vollmodus gilt dort noch als experimentell. Die
-Anleitungen stehen in [INSTALL_DE.md](INSTALL_DE.md) für Windows und
-[INSTALL_MACOS.md](INSTALL_MACOS.md) für macOS. Die Installation bleibt im
-FreeCAD-Benutzerordner und verändert weder FreeCAD-Systemdateien noch die
-globale Python-Installation.
+### Windows
+
+Primär getestet wird Windows mit FreeCAD 1.1.1. Die
+[deutsche Windows-Anleitung](INSTALL_DE.md) führt durch die Installation. Das
+Add-on bleibt im FreeCAD-Benutzerordner und verändert weder
+FreeCAD-Programmdateien noch die globale Python-Installation.
+
+### macOS
+
+macOS-Unterstützung ist im Beta-Stadium. Der OpenCV-Ablauf wurde auf Apple
+Silicon getestet; der optionale SAM-/Light-HQ-SAM-Vollmodus ist dort noch
+experimentell. Anleitung: [INSTALL_MACOS.md](INSTALL_MACOS.md).
 
 Deinstallation: [UNINSTALL_DE.md](UNINSTALL_DE.md).
 
-## Empfohlener Scanablauf
+## Empfohlene Scan-Einstellungen
 
-Empfohlen wird NAPS2 mit WIA- oder TWAIN-Treiber und verlustfreiem PNG. Soweit
-möglich automatische Schärfung abschalten. 600 dpi eignen sich für normale
-Bauteile, 1200 dpi für kleine kritische Merkmale. Jede verwendete DPI-Stufe
-muss in Scan2Sketch kalibriert werden. Das Bauteil flach auflegen und wichtige
-Maße zusätzlich mit einer Schieblehre prüfen.
+Für reproduzierbare Eingaben wird NAPS2 mit dem WIA- oder TWAIN-Treiber des
+Scanners empfohlen:
 
-## Mitwirken und Lizenz
+- verlustfrei als PNG speichern;
+- automatische Schärfung und Bildverbesserung möglichst abschalten;
+- 600 dpi für normale Bauteile oder 1200 dpi für kleine kritische Merkmale;
+- jede verwendete DPI-Stufe in Scan2Sketch kalibrieren;
+- das Bauteil flach auf das Glas legen; und
+- wichtige Maße mit einer Schieblehre kontrollieren.
 
-Tests und Entwicklungsaufbau stehen in
-[docs/development_setup.md](docs/development_setup.md). Hinweise zum Mitwirken:
-[CONTRIBUTING.md](CONTRIBUTING.md).
+## Projektstatus
 
-Scan2Sketch steht unter der [GNU GPL v3 oder neuer](LICENSE). Die GPL erlaubt
-Nutzung, Veränderung, Weitergabe und auch kommerzielle Nutzung; bei der
-Weitergabe abgeleiteter Versionen müssen der zugehörige Quellcode und die
-GPL-Freiheiten erhalten bleiben. Hinweise zu Fremdkomponenten stehen in
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Scan2Sketch ist eine aktive öffentliche Beta. Im Mittelpunkt stehen eine
+zuverlässige Installation, Tests mit weiteren Scannern, messbare Konturqualität
+und die Vorbereitung für den FreeCAD Addon Manager.
+
+- [Roadmap: Jetzt, Als Nächstes und Ideen](ROADMAP.md)
+- [Bekannte Einschränkungen](KNOWN_LIMITATIONS.md)
+- [Offene Issues](https://github.com/Jayktopus/Scan2Sketch-OpenSource/issues)
+- [Community-Diskussionen](https://github.com/Jayktopus/Scan2Sketch-OpenSource/discussions)
+
+## Mitwirken
+
+Fehlerberichte, lizenzierte Beispielscans, Dokumentationsverbesserungen und
+Codebeiträge sind willkommen. Der Einstieg steht in
+[CONTRIBUTING.md](CONTRIBUTING.md). Besonders geeignete Aufgaben sind mit
+[`good first issue`](https://github.com/Jayktopus/Scan2Sketch-OpenSource/labels/good%20first%20issue)
+oder [`help wanted`](https://github.com/Jayktopus/Scan2Sketch-OpenSource/labels/help%20wanted)
+markiert.
+
+Gesucht werden Mitwirkende für Konturanpassung, FreeCAD-Integration,
+Dokumentation und Tests mit unterschiedlichen Scannern.
+
+## Lizenz
+
+Scan2Sketch ist freie Software unter der [GNU GPL v3 oder neuer](LICENSE).
+Fremdbibliotheken und optionale Modellgewichte behalten ihre eigenen Lizenzen;
+Einzelheiten stehen in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

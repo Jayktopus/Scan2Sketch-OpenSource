@@ -1,73 +1,110 @@
+<div align="center">
+
 # Scan2Sketch
 
-Scan2Sketch is an open-source FreeCAD add-on that converts calibrated flatbed
-scans of flat parts into editable, validated Sketcher geometry. It can also
-create a uniform Part Design pad with a user-specified height.
+**Turn calibrated flatbed scans into clean, editable FreeCAD sketches.**
 
-> **Beta software:** verify critical dimensions and the final FreeCAD shape
-> before manufacturing a part.
+[![FreeCAD 1.1](https://img.shields.io/badge/FreeCAD-1.1-0175C2?style=flat-square)](https://www.freecad.org/)
+[![Tests](https://img.shields.io/github/actions/workflow/status/Jayktopus/Scan2Sketch-OpenSource/core-tests.yml?branch=main&style=flat-square&label=tests)](https://github.com/Jayktopus/Scan2Sketch-OpenSource/actions/workflows/core-tests.yml)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-4C1?style=flat-square)](LICENSE)
+[![Public beta](https://img.shields.io/badge/status-public%20beta-D97706?style=flat-square)](https://github.com/Jayktopus/Scan2Sketch-OpenSource/releases)
 
-Deutsch: [README_DE.md](README_DE.md)
+[Install](#installation) · [How it works](#how-it-works) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md) · [Deutsch](README_DE.md)
 
-## Highlights
+![Scan2Sketch demonstration: scan selection, contour review, sketch creation and pad](media/demo/scan2sketch-demo.gif)
 
-- PNG, JPEG and TIFF input with DPI metadata and scanner calibration
-- hybrid OpenCV, SAM and Light HQ-SAM object detection with an OpenCV fallback
-- local, full-resolution material-edge refinement and uncertainty estimates
-- selectable components, holes and colour-coded smart segments
-- guided correction workflow plus an expert toolbox
-- line, circle, arc and B-spline fitting with continuity-aware smoothing
-- freehand material-edge guidance, masks, undo/redo and direct measurement
-- topology validation before creating a real `Sketcher::SketchObject`
-- optional XY clearance and `PartDesign::Pad`
-- German UI on German systems and English fallback
-- local processing: scans are not uploaded by Scan2Sketch
+</div>
 
-Scan2Sketch reconstructs a 2D silhouette. It does not infer hidden geometry or
-part height from a single scan.
+Scan2Sketch is an open-source FreeCAD add-on for reconstructing the measurable
+2D silhouette of a flat physical part. It combines scanner calibration,
+computer vision and CAD-aware contour fitting, then validates the result before
+creating a real `Sketcher::SketchObject`.
+
+> Scan2Sketch is beta software. Always verify safety-critical and
+> manufacturing-critical dimensions against the physical part.
+
+## How it works
+
+1. **Scan** the part flat on the scanner glass and save it as a lossless PNG.
+2. **Calibrate** the scanner once for each resolution you use.
+3. **Analyze** the scan and select the intended component and holes.
+4. **Review** colour-coded contours, measurements and geometric candidates.
+5. **Create** a validated FreeCAD sketch and, optionally, a uniform pad.
+
+The correction workspace supports both a guided workflow for new users and
+fine-grained tools for advanced contour editing.
+
+## Capabilities
+
+| Area | What Scan2Sketch provides |
+| --- | --- |
+| Input and scale | PNG, JPEG and TIFF input; DPI metadata; ruler and grid calibration; measurements in millimetres |
+| Detection | Hybrid OpenCV, SAM and Light HQ-SAM workflow with a deterministic OpenCV fallback |
+| Edge quality | Full-resolution material-edge refinement, multiple contour candidates and uncertainty estimates |
+| Geometry | Lines, circles, arcs and continuity-aware B-splines; holes and colour-coded smart segments |
+| Correction | Guided review, freehand edge guidance, masks, direct measurement, undo and redo |
+| FreeCAD output | Topology validation, real Sketcher geometry, optional XY clearance and `PartDesign::Pad` |
+| Privacy | Local processing; Scan2Sketch does not upload scans |
+
+Scan2Sketch reconstructs a **2D silhouette**. It does not infer hidden geometry,
+functional dimensions or part height from a single image. See
+[Known limitations](KNOWN_LIMITATIONS.md) for the current boundaries.
 
 ## Installation
 
-The primary supported environment is **Windows with FreeCAD 1.1.1**; macOS
-support is in beta. The OpenCV workflow has been tested on Apple silicon, while
-the optional SAM / Light HQ-SAM full-vision mode remains experimental on
-macOS. Install from source using [INSTALL.md](INSTALL.md)
-(Windows) or [INSTALL_MACOS.md](INSTALL_MACOS.md). The installation stays inside the
-current user's FreeCAD data directory and uses isolated Python environments;
-it does not modify FreeCAD program files or install global Python packages.
+### Windows
 
-Uninstallation: [UNINSTALL.md](UNINSTALL.md).
+Windows with FreeCAD 1.1.1 is the primary tested environment. Follow the
+[Windows installation guide](INSTALL.md). Installation is confined to the
+current user's FreeCAD data directory and isolated Python environments; no
+FreeCAD program files or global Python packages are modified.
 
-## Recommended scanning workflow
+### macOS
 
-For reproducible results, NAPS2 is recommended: select the scanner's WIA or
-TWAIN driver, save as lossless PNG, disable automatic sharpening where
-possible, and use 600 dpi for normal work or 1200 dpi for small critical
-features. Complete Scan2Sketch's calibration sequence for every DPI mode used.
-Keep the part flat against the glass and verify important dimensions with a
-caliper.
+macOS support is in beta. The OpenCV workflow has been tested on Apple silicon;
+the optional SAM and Light HQ-SAM full-vision mode remains experimental. Follow
+the [macOS installation guide](INSTALL_MACOS.md).
 
-## Development and tests
+Uninstallation instructions: [Windows](UNINSTALL.md).
 
-```powershell
-& '.\.venv-opencv\Scripts\python.exe' -m unittest discover -s tests -p 'test_*.py'
-```
+## Recommended scan settings
 
-On macOS and Linux:
+For reproducible input, use NAPS2 with the scanner's WIA or TWAIN driver:
 
-```bash
-./.venv-opencv/bin/python -m unittest discover -s tests -p 'test_*.py'
-```
+- save as lossless PNG;
+- disable automatic sharpening and enhancement where possible;
+- use 600 dpi for general work or 1200 dpi for small critical features;
+- calibrate every DPI mode used by Scan2Sketch;
+- keep the part flat against the glass; and
+- verify important dimensions with a caliper.
+
+## Project status
+
+Scan2Sketch is an active public beta. The current priorities are reliable
+installation, broader scanner testing, measurable contour quality and a clear
+path toward the FreeCAD Addon Manager.
+
+- [Roadmap: Now, Next and Ideas](ROADMAP.md)
+- [Known limitations](KNOWN_LIMITATIONS.md)
+- [Open issues](https://github.com/Jayktopus/Scan2Sketch-OpenSource/issues)
+- [Community discussions](https://github.com/Jayktopus/Scan2Sketch-OpenSource/discussions)
+
+## Contributing
+
+Bug reports, licensed example scans, documentation improvements and code
+contributions are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the
+issues labelled
+[`good first issue`](https://github.com/Jayktopus/Scan2Sketch-OpenSource/labels/good%20first%20issue)
+or [`help wanted`](https://github.com/Jayktopus/Scan2Sketch-OpenSource/labels/help%20wanted).
+
+> I’m looking for contributors interested in contour fitting, FreeCAD
+> integration, documentation and testing across different scanners.
 
 Development setup is documented in
-[docs/development_setup.md](docs/development_setup.md). Contributions and
-reproducible issue reports are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
+[docs/development_setup.md](docs/development_setup.md).
 
 ## License
 
 Scan2Sketch is free software licensed under
-[GNU GPL v3 or later](LICENSE). The GPL permits use, modification,
-redistribution and commercial use, while requiring distributed derivative
-works to preserve the corresponding source and GPL freedoms. Third-party
-libraries and optional model weights retain their own licenses; see
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[GNU GPL v3 or later](LICENSE). Third-party libraries and optional model weights
+retain their own licences; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
