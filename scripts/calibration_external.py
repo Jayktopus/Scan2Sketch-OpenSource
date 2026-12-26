@@ -16,13 +16,14 @@ if str(ROOT) not in sys.path:
 import cv2
 import numpy as np
 
+from scan2sketch.core.image_io import read_color, write_image
 from scan2sketch.core.calibration_profile import save_calibration_profile
 from scan2sketch.core.grid_calibration import detect_millimetre_grid, distortion_map_from_grid
 from scan2sketch.core.ruler_calibration import detect_metric_ruler
 
 
 def _load(path):
-    image = cv2.imread(str(path), cv2.IMREAD_COLOR)
+    image = read_color(cv2, path)
     if image is None:
         raise ValueError(f"Image could not be loaded: {path}")
     return image
@@ -38,7 +39,7 @@ def _preview(argv):
     scale = min(1.0, float(args.maximum) / max(image.shape[:2]))
     if scale < 1.0:
         image = cv2.resize(image, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
-    if not cv2.imwrite(args.output, image, [cv2.IMWRITE_JPEG_QUALITY, 94]):
+    if not write_image(cv2, args.output, image, [cv2.IMWRITE_JPEG_QUALITY, 94]):
         raise RuntimeError("Preview could not be written.")
     return 0
 
@@ -68,7 +69,7 @@ def _ruler(argv):
             cv2.rectangle(preview, (round(x * scale), round(y * scale)),
                           (round((x + width) * scale), round((y + height) * scale)),
                           (30, 210, 70) if detection.accepted else (40, 40, 230), 3)
-        cv2.imwrite(str(args.preview), preview)
+        write_image(cv2, args.preview, preview)
     if args.profile_output and detection.accepted:
         target = Path(args.profile_output)
         try:
@@ -126,7 +127,7 @@ def _grid(argv):
             cv2.line(preview, (round(x_px * scale), 0), (round(x_px * scale), preview.shape[0] - 1), (40, 210, 70), 1)
         for y_px in detection.horizontal_lines_px:
             cv2.line(preview, (0, round(y_px * scale)), (preview.shape[1] - 1, round(y_px * scale)), (255, 170, 20), 1)
-        cv2.imwrite(str(args.preview), preview)
+        write_image(cv2, args.preview, preview)
     if args.profile_output and result.get("accepted"):
         save_calibration_profile(result, args.profile_output)
     print(json.dumps({key: value for key, value in result.items() if key != "distortion_map"}))

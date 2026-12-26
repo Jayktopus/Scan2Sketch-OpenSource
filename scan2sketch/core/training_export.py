@@ -9,6 +9,8 @@ from pathlib import Path
 import shutil
 import uuid
 
+from .image_io import write_image
+
 
 def export_training_example(
     cv2,
@@ -35,9 +37,9 @@ def export_training_example(
     target = Path(output_root) / identifier
     target.mkdir(parents=True, exist_ok=False)
     shutil.copy2(source, target / ("scan" + source.suffix.lower()))
-    if not cv2.imwrite(str(target / "original_mask.png"), original_mask):
+    if not write_image(cv2, target / "original_mask.png", original_mask):
         raise RuntimeError("Originalmaske konnte nicht gespeichert werden.")
-    if not cv2.imwrite(str(target / "corrected_mask.png"), corrected_mask):
+    if not write_image(cv2, target / "corrected_mask.png", corrected_mask):
         raise RuntimeError("Korrekturmaske konnte nicht gespeichert werden.")
     metadata = {
         "schema_version": 1,

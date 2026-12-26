@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from scan2sketch.core.image_io import read_color, write_image
 from scan2sketch.core.backends import AnalysisSettings
 from scan2sketch.core.calibration import Calibration
 from scan2sketch.core.triple_hybrid_backend import TripleHybridBackend
@@ -54,7 +55,7 @@ settings = AnalysisSettings(
     simplify_tolerance_mm=arguments.simplify_mm
 )
 cv2, np = backend.opencv.cv2, backend.opencv.np
-full_image = cv2.imread(arguments.image, cv2.IMREAD_COLOR)
+full_image = read_color(cv2, arguments.image)
 if full_image is None:
     raise ValueError(f"Image could not be loaded: {arguments.image}")
 full_height, full_width = full_image.shape[:2]
@@ -75,7 +76,8 @@ if arguments.preview_output:
     Path(arguments.preview_output).parent.mkdir(
         parents=True, exist_ok=True
     )
-    if not cv2.imwrite(
+    if not write_image(
+        cv2,
         arguments.preview_output,
         preview,
         [cv2.IMWRITE_JPEG_QUALITY, 92],
@@ -145,7 +147,7 @@ result.diagnostics["analysis_roi"] = result.geometry.metadata[
 if arguments.mask_output:
     full_mask = np.zeros((full_height, full_width), dtype="uint8")
     full_mask[top:bottom, left:right] = mask
-    cv2.imwrite(arguments.mask_output, full_mask)
+    write_image(cv2, arguments.mask_output, full_mask)
 Path(arguments.output).write_text(
     json.dumps(
         {

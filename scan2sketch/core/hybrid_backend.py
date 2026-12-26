@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from .image_io import read_color
 from .opencv_backend import OpenCVBackend
 from .sam_backend import SAMBackend
 from .validation import validate_scan_geometry
@@ -24,7 +25,7 @@ class HybridSAMOpenCVBackend:
         mask_edits=None,
         selection_point_px=None,
     ):
-        image = self.opencv.cv2.imread(str(image_path), self.opencv.cv2.IMREAD_COLOR)
+        image = read_color(self.opencv.cv2, image_path)
         if image is None:
             raise ValueError(f"Bild konnte nicht geladen werden: {image_path}")
         _bootstrap, selected, candidates = self.opencv._segment_saturated_object(

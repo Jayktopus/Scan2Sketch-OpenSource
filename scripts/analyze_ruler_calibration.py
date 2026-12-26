@@ -13,6 +13,7 @@ if str(ROOT) not in sys.path:
 import cv2
 import numpy as np
 
+from scan2sketch.core.image_io import read_color, write_image
 from scan2sketch.core.ruler_calibration import detect_metric_ruler
 from scan2sketch.core.calibration_profile import save_calibration_profile
 
@@ -23,7 +24,7 @@ parser.add_argument("--preview")
 parser.add_argument("--profile-output")
 args = parser.parse_args()
 image_path = Path(args.image)
-image = cv2.imread(str(image_path), cv2.IMREAD_COLOR)
+image = read_color(cv2, image_path)
 if image is None:
     raise ValueError(f"Image could not be loaded: {image_path}")
 detection = detect_metric_ruler(cv2, np, image, args.dpi)
@@ -49,7 +50,7 @@ if args.preview:
              f"{detection.tick_count} ticks") if detection.accepted else detection.reason
     cv2.putText(preview, label, (24, 50), cv2.FONT_HERSHEY_SIMPLEX,
                 0.9, (20, 220, 80) if detection.accepted else (40, 40, 230), 2)
-    cv2.imwrite(str(args.preview), preview)
+    write_image(cv2, args.preview, preview)
 if args.profile_output and detection.accepted:
     target = Path(args.profile_output)
     try:
