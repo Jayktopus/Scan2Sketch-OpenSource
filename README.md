@@ -88,6 +88,7 @@ installation, broader scanner testing, measurable contour quality and a clear
 path toward the FreeCAD Addon Manager.
 
 - [Roadmap: Now, Next and Ideas](ROADMAP.md)
+- [FreeCAD Addon Index submission checklist](docs/addon_index_checklist.md)
 - [Known limitations](KNOWN_LIMITATIONS.md)
 - [Open issues](https://github.com/Jayktopus/Scan2Sketch-OpenSource/issues)
 - [Community discussions](https://github.com/Jayktopus/Scan2Sketch-OpenSource/discussions)
