@@ -22,7 +22,9 @@ class TrainingExportTests(unittest.TestCase):
             root = Path(directory)
             image = self.np.full((20, 20, 3), 240, dtype="uint8")
             image_path = root / "input.png"
-            self.cv2.imwrite(str(image_path), image)
+            ok, encoded = self.cv2.imencode(".png", image)
+            self.assertTrue(ok)
+            image_path.write_bytes(encoded)
             mask = self.np.zeros((20, 20), dtype="uint8")
             geometry = ScanGeometry(
                 0.1,
@@ -32,12 +34,12 @@ class TrainingExportTests(unittest.TestCase):
                 export_training_example(
                     self.cv2, image_path=image_path, original_mask=mask,
                     corrected_mask=mask, geometry=geometry,
-                    output_root=root / "exports", consent=False,
+                    output_root=root / "导出", consent=False,
                 )
             target = export_training_example(
                 self.cv2, image_path=image_path, original_mask=mask,
                 corrected_mask=mask, geometry=geometry,
-                output_root=root / "exports", consent=True,
+                output_root=root / "导出", consent=True,
             )
             self.assertTrue((target / "original_mask.png").is_file())
             self.assertTrue((target / "corrected_mask.png").is_file())

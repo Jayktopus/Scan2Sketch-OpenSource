@@ -6,6 +6,7 @@ import math
 import os
 from concurrent.futures import ThreadPoolExecutor
 
+from .image_io import read_color, write_image
 from .backends import AnalysisResult
 from .light_hq_sam_backend import LightHQSAMBackend
 from .mask_fusion import (
@@ -130,7 +131,7 @@ class TripleHybridBackend:
         image = (
             image_bgr
             if image_bgr is not None
-            else cv2.imread(str(image_path), cv2.IMREAD_COLOR)
+            else read_color(cv2, image_path)
         )
         if image is None:
             raise ValueError(f"Image could not be loaded: {image_path}")
@@ -150,8 +151,8 @@ class TripleHybridBackend:
             )
             output_path = os.fspath(preview_output_path)
             os.makedirs(os.path.dirname(output_path), exist_ok=True)
-            if not cv2.imwrite(
-                output_path, preview, [cv2.IMWRITE_JPEG_QUALITY, 92]
+            if not write_image(
+                cv2, output_path, preview, [cv2.IMWRITE_JPEG_QUALITY, 92]
             ):
                 raise RuntimeError(
                     f"Preview image could not be written: {output_path}"

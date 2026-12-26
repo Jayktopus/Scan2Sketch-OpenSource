@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 import time
 
+from .image_io import read_color, write_image
 from .backends import AnalysisResult, AnalysisSettings
 from .models import PointMM, ScanGeometry
 from .mask_regularization import regularize_mask_boundary
@@ -61,7 +62,7 @@ class SAMBackend:
         image = (
             image_bgr
             if image_bgr is not None
-            else cv2.imread(str(image_path), cv2.IMREAD_COLOR)
+            else read_color(cv2, image_path)
         )
         if image is None:
             raise ValueError(f"Bild konnte nicht geladen werden: {image_path}")
@@ -397,7 +398,7 @@ class SAMBackend:
     def render_overlay(self, image_path, result, output_path):
         cv2 = self.cv2
         np = self.np
-        image = cv2.imread(str(image_path), cv2.IMREAD_COLOR)
+        image = read_color(cv2, image_path)
         height = image.shape[0]
         scale = result.geometry.mm_per_pixel
         for loop in result.geometry.outer_loops:
@@ -448,5 +449,5 @@ class SAMBackend:
                 cv2.LINE_AA,
             )
         Path(output_path).parent.mkdir(parents=True, exist_ok=True)
-        if not cv2.imwrite(str(output_path), image):
+        if not write_image(cv2, output_path, image):
             raise OSError(output_path)

@@ -10,6 +10,7 @@ import math
 import zlib
 from pathlib import Path
 
+from .image_io import read_color, write_image
 from .backends import AnalysisResult, AnalysisSettings
 from .calibration import Calibration
 from .models import CircleMM, ContourLoop, PointMM, ScanGeometry
@@ -705,7 +706,7 @@ class OpenCVBackend:
     ):
         cv2 = self.cv2
         path = str(Path(image_path))
-        image = cv2.imread(path, cv2.IMREAD_COLOR)
+        image = read_color(cv2, path)
         if image is None:
             raise ValueError(f"Bild konnte nicht geladen werden: {path}")
         bootstrap_component, selected, candidates = self._segment_saturated_object(
@@ -1002,7 +1003,7 @@ class OpenCVBackend:
 
     def render_overlay(self, image_path, result: AnalysisResult, output_path) -> None:
         cv2 = self.cv2
-        image = cv2.imread(str(image_path), cv2.IMREAD_COLOR)
+        image = read_color(cv2, image_path)
         height = image.shape[0]
         scale = result.geometry.mm_per_pixel
         for loop in result.geometry.outer_loops:
@@ -1047,5 +1048,5 @@ class OpenCVBackend:
                 image, [candidate_pixels], True, (255, 255, 0), 3, cv2.LINE_AA
             )
         Path(output_path).parent.mkdir(parents=True, exist_ok=True)
-        if not cv2.imwrite(str(output_path), image):
+        if not write_image(cv2, output_path, image):
             raise OSError(f"Overlay konnte nicht geschrieben werden: {output_path}")

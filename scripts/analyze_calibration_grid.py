@@ -12,6 +12,7 @@ if str(ROOT) not in sys.path:
 
 import cv2
 import numpy as np
+from scan2sketch.core.image_io import read_color, write_image
 from scan2sketch.core.grid_calibration import (
     detect_millimetre_grid,
     distortion_map_from_grid,
@@ -26,7 +27,7 @@ parser.add_argument("--profile-output")
 arguments = parser.parse_args()
 image_path = Path(arguments.image)
 dpi = float(arguments.dpi)
-image = cv2.imread(str(image_path), cv2.IMREAD_COLOR)
+image = read_color(cv2, image_path)
 if image is None:
     raise ValueError(f"Image could not be loaded: {image_path}")
 detection = detect_millimetre_grid(cv2, np, image, expected_dpi=dpi)
@@ -81,7 +82,7 @@ if arguments.preview:
             (preview.shape[1] - 1, round(y_px * scale)),
             (255, 170, 20), 1,
         )
-    cv2.imwrite(arguments.preview, preview)
+    write_image(cv2, arguments.preview, preview)
 if arguments.profile_output and result.get("accepted"):
     profile_path = Path(arguments.profile_output)
     save_calibration_profile(result, profile_path)

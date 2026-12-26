@@ -4,10 +4,16 @@ from pathlib import Path
 import argparse
 import json
 import math
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 import cv2
 import numpy as np
 
+from scan2sketch.core.image_io import read_color
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--image", required=True)
@@ -18,7 +24,7 @@ parser.add_argument("--quality", choices=("fast", "precise", "maximum"), require
 parser.add_argument("--output", required=True)
 args = parser.parse_args()
 
-image = cv2.imread(args.image, cv2.IMREAD_COLOR)
+image = read_color(cv2, args.image)
 if image is None:
     raise ValueError(f"Image could not be loaded: {args.image}")
 gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY).astype("float32") / 255.0

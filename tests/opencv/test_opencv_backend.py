@@ -347,7 +347,9 @@ class OpenCVBackendTests(unittest.TestCase):
             self.assertTrue(result.diagnostics["validation"]["valid"])
             self.assertTrue(result.diagnostics["hole_stability"]["fit_acceptable"])
             self.assertTrue(result.diagnostics["analysis_gate"]["ready_for_sketch"])
-            image_bgr = cv2.imread(str(image_path), cv2.IMREAD_COLOR)
+            image_bgr = cv2.imdecode(
+                np.frombuffer(image_path.read_bytes(), dtype=np.uint8), cv2.IMREAD_COLOR
+            )
             _mask, selected, _candidates = backend._segment_saturated_object(
                 image_bgr,
                 AnalysisSettings(),

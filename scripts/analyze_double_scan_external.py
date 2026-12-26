@@ -10,6 +10,7 @@ if str(ROOT) not in sys.path:
 
 import cv2
 import numpy as np
+from scan2sketch.core.image_io import read_color, write_image
 from scan2sketch.core.backends import AnalysisSettings
 from scan2sketch.core.calibration import Calibration
 from scan2sketch.core.double_scan import compare_rotated_scans
@@ -39,7 +40,7 @@ secondary, secondary_mask, _ = backend.analyze_with_mask(
 comparison = compare_rotated_scans(
     cv2, np, primary_mask, secondary_mask, mm_per_pixel=args.mm_per_pixel
 )
-image = cv2.imread(args.primary, cv2.IMREAD_COLOR)
+image = read_color(cv2, args.primary)
 stable_edge = cv2.morphologyEx(
     comparison.stable_mask, cv2.MORPH_GRADIENT,
     cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)),
@@ -55,7 +56,7 @@ overlay[possible_edge & ~stable_edge] = (0, 210, 255)
 overlay[disagreement] = (
     0.55 * overlay[disagreement] + 0.45 * np.asarray((30, 30, 230))
 ).astype("uint8")
-cv2.imwrite(args.overlay, overlay)
+write_image(cv2, args.overlay, overlay)
 primary.geometry.metadata["double_scan"] = {
     "secondary_image_path": str(args.secondary),
     "accepted": comparison.accepted,

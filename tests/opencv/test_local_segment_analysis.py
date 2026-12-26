@@ -16,13 +16,15 @@ class LocalSegmentAnalysisTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[2]
         with tempfile.TemporaryDirectory() as directory:
             directory = Path(directory)
-            image_path = directory / "edge.png"
+            image_path = directory / "边缘.png"
             points_path = directory / "points.json"
             output_path = directory / "result.json"
             image = np.full((220, 220, 3), 242, dtype="uint8")
             image[:, 100:] = 35
             cv2.GaussianBlur(image, (5, 5), 0.9, dst=image)
-            cv2.imwrite(str(image_path), image)
+            ok, encoded = cv2.imencode(".png", image)
+            self.assertTrue(ok)
+            image_path.write_bytes(encoded)
             # A slightly inward coarse vertical contour. Coordinates use the
             # neutral bottom-left millimetre convention.
             points = [
