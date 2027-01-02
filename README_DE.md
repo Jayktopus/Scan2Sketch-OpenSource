@@ -67,7 +67,7 @@ FreeCAD-Programmdateien noch die globale Python-Installation.
 
 macOS-Unterstützung ist im Beta-Stadium. Der OpenCV-Ablauf wurde auf Apple
 Silicon getestet; der optionale SAM-/Light-HQ-SAM-Vollmodus ist dort noch
-experimentell. Anleitung: [INSTALL_MACOS.md](INSTALL_MACOS.md).
+experimentell. Anleitung: [INSTALL_MACOS_DE.md](INSTALL_MACOS_DE.md).
 
 Deinstallation: [UNINSTALL_DE.md](UNINSTALL_DE.md).
 
